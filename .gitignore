@@ -1,0 +1,10 @@
+node_modules/
+.vercel/
+public/
+data/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.env
+.env.*
+!.env.example

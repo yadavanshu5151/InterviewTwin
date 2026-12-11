@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#E2D2C8" />
+    <title>InterviewTwin — Practice with purpose</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Workspace sidebar">
+        <a class="brand" href="#" aria-label="InterviewTwin home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 34 34" fill="none"><path d="M17 3.5 29 10v14L17 30.5 5 24V10L17 3.5Z" stroke="currentColor" stroke-width="1.7"/><path d="M11 18.2c1.6-2 3.3-3 5.2-3 2.2 0 3.4 1.4 5 1.4 1 0 1.9-.4 2.8-1.3M12 21.8c1.2-1.2 2.4-1.8 3.7-1.8 1.5 0 2.4.8 3.7.8 1 0 1.8-.3 2.6-.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </span>
+          <span>interview<span class="brand-light">twin</span></span>
+        </a>
+
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="primary-nav" aria-label="Main navigation">
+          <button class="nav-item active" data-view="practice" aria-label="Practice room" aria-current="page" title="Practice room">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
+            <span>Practice room</span>
+          </button>
+          <button class="nav-item" data-view="progress" aria-label="My progress" title="My progress">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V12m5.3 7.5V5m5.4 14.5v-9m5.3 9V8"/></svg>
+            <span>My progress</span>
+            <span class="nav-count" id="session-count">0</span>
+          </button>
+          <button class="nav-item" data-view="exercises" aria-label="Practice plans" title="Practice plans">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.8 5.3L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.7L12 3Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg>
+            <span>Practice plans</span>
+          </button>
+          <button class="nav-item" data-view="hub" aria-label="Company Interview Hub" title="Company Interview Hub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V8l8-4 8 4v12M8 20v-6h8v6M7 9h.01M12 9h.01M17 9h.01"/></svg>
+            <span>Company Interview Hub</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <button class="coach-card" id="coach-card" type="button" aria-label="Start a practice session with your AI co-pilot">
+            <div class="coach-orbit"><span></span><i></i><b></b></div>
+            <div class="coach-copy">
+              <strong>Your AI co-pilot</strong>
+              <span>Small reps. Big confidence.</span>
+              <span class="coach-status" aria-live="polite"><i id="coach-status-dot"></i><span id="coach-status-label">Checking connection…</span></span>
+            </div>
+            <svg class="coach-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10m-4-4 4 4-4 4"/></svg>
+          </button>
+          <div class="profile-row">
+            <div class="avatar" id="profile-avatar">IT</div>
+            <div class="profile-copy"><strong id="profile-name">Guest</strong><span id="profile-role">Local profile</span></div>
+            <button class="more-button" id="account-menu" aria-label="Account options">···</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content" id="main-content">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong id="breadcrumb-current">Practice room</strong></div>
+          <div class="topbar-actions">
+            <span class="privacy-note"><span class="privacy-dot"></span> Your practice stays private</span>
+            <button class="hub-account-button" id="hub-account-button" type="button">Sign in</button>
+            <button class="help-button" aria-label="Help">?</button>
+          </div>
+        </header>
+
+        <section class="view-panel active" id="practice-view">
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span> YOUR PERSONAL INTERVIEW GYM</div>
+              <h1>Practice with <span>purpose.</span></h1>
+              <p class="page-subtitle">Build the skills. Find your rhythm. Walk in ready.</p>
+            </div>
+            <div class="streak-pill"><span class="streak-icon">✳</span><span><strong id="streak-label">Fresh start</strong><small>Every rep counts</small></span></div>
+          </div>
+
+          <section class="practice-config" aria-label="Interview setup">
+            <div class="practice-config-heading">
+              <div><span class="card-overline">STEP 1 · PREPARE</span><h2>Set up your interview</h2></div>
+              <span class="practice-session-plan" id="practice-session-plan">30-min target · 6 questions</span>
+            </div>
+            <div class="practice-mode-grid" id="interview-modes" role="group" aria-label="Interview mode">
+              <button type="button" class="practice-mode-card selected" data-interview-mode="technical" aria-pressed="true"><span class="mode-card-icon">01</span><span><strong>Technical</strong><small>Role knowledge</small></span></button>
+              <button type="button" class="practice-mode-card" data-interview-mode="hr" aria-pressed="false"><span class="mode-card-icon">02</span><span><strong>HR Interview</strong><small>Motivation & fit</small></span></button>
+              <button type="button" class="practice-mode-card" data-interview-mode="company" aria-pressed="false"><span class="mode-card-icon">03</span><span><strong>Company-specific</strong><small>Sourced or AI-labeled</small></span></button>
+              <button type="button" class="practice-mode-card" data-interview-mode="coding" aria-pressed="false"><span class="mode-card-icon">04</span><span><strong>Coding</strong><small>Algorithms & code</small></span></button>
+              <button type="button" class="practice-mode-card" data-interview-mode="behavioral" aria-pressed="false"><span class="mode-card-icon">05</span><span><strong>Behavioural</strong><small>Experience & impact</small></span></button>
+              <button type="button" class="practice-mode-card" data-interview-mode="system_design" aria-pressed="false"><span class="mode-card-icon">06</span><span><strong>System design</strong><small>Architecture & trade-offs</small></span></button>
+              <button type="button" class="practice-mode-card" data-interview-mode="custom" aria-pressed="false"><span class="mode-card-icon">✳</span><span><strong>Custom</strong><small>Choose a question type</small></span></button>
+            </div>
+            <div class="practice-mode-summary" aria-live="polite">
+              <p id="practice-mode-description">Practice role-focused concepts with original prompts. No company history is implied.</p>
+              <span id="practice-mode-context">Frontend Engineer · Intermediate</span>
+            </div>
+            <div class="difficulty-picker">
+              <span class="field-label">CHOOSE DIFFICULTY</span>
+              <div id="practice-difficulties" class="difficulty-card-grid" role="group" aria-label="Interview difficulty">
+                <button type="button" class="difficulty-card" data-practice-difficulty="Beginner" aria-pressed="false"><strong>Beginner</strong><small>Build the basics</small></button>
+                <button type="button" class="difficulty-card selected" data-practice-difficulty="Intermediate" aria-pressed="true"><strong>Intermediate</strong><small>Explain your approach</small></button>
+                <button type="button" class="difficulty-card" data-practice-difficulty="Advanced" aria-pressed="false"><strong>Advanced</strong><small>Explore trade-offs</small></button>
+                <button type="button" class="difficulty-card" data-practice-difficulty="Expert" aria-pressed="false"><strong>Expert</strong><small>Defend edge cases</small></button>
+              </div>
+            </div>
+            <details class="practice-personalization">
+              <summary>Question type &amp; personalization <span>Set your preferences</span></summary>
+              <div class="question-type-section">
+                <span class="field-label">QUESTION TYPE</span>
+                <div id="practice-question-types" class="question-type-grid" role="group" aria-label="Question type">
+                  <button type="button" class="question-type-chip" data-question-type="multiple_choice" aria-pressed="false">Multiple choice</button>
+                  <button type="button" class="question-type-chip" data-question-type="coding" aria-pressed="false">Coding</button>
+                  <button type="button" class="question-type-chip" data-question-type="scenario_based" aria-pressed="false">Scenario-based</button>
+                  <button type="button" class="question-type-chip" data-question-type="behavioural" aria-pressed="false">Behavioural</button>
+                  <button type="button" class="question-type-chip" data-question-type="project_based" aria-pressed="false">Project-based</button>
+                  <button type="button" class="question-type-chip" data-question-type="system_design" aria-pressed="false">System design</button>
+                  <button type="button" class="question-type-chip selected" data-question-type="technical_theory" aria-pressed="true">Technical theory</button>
+                </div>
+              </div>
+              <div class="practice-settings-grid">
+                <label>Programming language<select id="programming-language"><option>JavaScript</option><option>Python</option><option>Java</option><option>C++</option></select></label>
+                <label>Target duration<select id="interview-duration"><option value="15">15 minutes</option><option value="30" selected>30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select></label>
+                <label>Number of questions<select id="question-count"><option value="3">3 questions</option><option value="6" selected>6 questions</option><option value="9">9 questions</option><option value="12">12 questions</option></select></label>
+                <label>Preferred company<select id="practice-company-select"><option value="">Loading company catalog…</option></select></label>
+                <label>Interview language<select id="interview-language"><option value="English">English</option><option value="Hindi">Hindi</option><option value="Spanish">Spanish</option></select></label>
+                <label>Experience level<select id="practice-experience"><option>Fresher</option><option>Experienced</option></select></label>
+              </div>
+              <p class="practice-preference-note">Preferences are saved in this browser. Language sets speech recognition and AI feedback; practice prompts remain in English. Quick local checks use English-language cues.</p>
+            </details>
+          </section>
+
+          <div class="practice-layout">
+            <div class="practice-column">
+              <div class="practice-stage-heading">
+                <span class="practice-stage-number">2</span>
+                <div><h2>Practice your answer</h2><p>Read one question, then record or type your response.</p></div>
+              </div>
+              <div class="setup-bar">
+                <label class="setup-field role-field">
+                  <span class="field-label">I'M PREPARING FOR</span>
+                  <span class="select-wrap">
+                    <span class="field-icon role-icon">✳</span>
+                    <select id="role-select" aria-label="Choose a role">
+                      <option value="Frontend Engineer">Frontend Engineer</option>
+                      <option value="Product Manager">Product Manager</option>
+                      <option value="Data Analyst">Data Analyst</option>
+                      <option value="Backend Engineer">Backend Engineer</option>
+                    </select>
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+                  </span>
+                </label>
+                <span class="setup-divider"></span>
+                <div class="question-progress"><span class="progress-label">QUESTION</span><strong id="question-number">01</strong><span class="progress-slash">/</span><span id="question-total">06</span></div>
+              </div>
+
+              <div class="practice-company-action hidden" id="practice-company-action">
+                <span class="practice-company-mark">↗</span>
+                <div><strong>Continue in the Company Interview Hub</strong><p id="practice-company-message">Choose a company to browse sourced questions or start a clearly labeled AI mock interview.</p></div>
+                <button type="button" class="primary-cta" id="open-preferred-company">Open company practice →</button>
+              </div>
+              <div class="practice-company-action hidden" id="practice-no-question">
+                <span class="practice-company-mark">✳</span>
+                <div><strong>No prompt matches those selections yet</strong><p>Keep this question type and use it in a Custom Interview, or select a compatible type.</p></div>
+                <button type="button" class="outline-button" id="use-custom-for-type">Use this type in Custom →</button>
+              </div>
+
+              <article class="question-card" id="practice-question-card">
+                <div class="question-card-top">
+                  <span class="question-tag"><span class="tag-spark">✳</span><span id="question-category">TECHNICAL</span></span>
+                  <span class="question-type-label" id="question-type-label">Technical theory</span>
+                  <button class="refresh-button" id="next-question" title="Generate another question">
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 8A6 6 0 0 0 6 4.5L4 6.5M3.5 12a6 6 0 0 0 10.5 3.5l2-2"/><path d="M4 3.5v3h3m9 10v-3h-3"/></svg>
+                    <span>New question</span>
+                  </button>
+                </div>
+                <h2 id="question-text">Tell me about a time you improved the performance of a web application. What did you change, and how did you measure the impact?</h2>
+                <div class="question-hint">
+                  <span class="hint-bulb">✳</span>
+                  <span><strong>Think about:</strong> <span id="concept-hints">profiling, Core Web Vitals, rendering, measurable impact</span></span>
+                </div>
+                <div id="question-options" class="question-options hidden" role="group" aria-label="Answer choices"></div>
+                <div class="question-footer">
+                  <span class="answer-time"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.5"/><path d="M9 5.5V9l2.5 1.5"/></svg> Aim for 1–2 minutes</span>
+                  <button class="listen-button" id="listen-question"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 7v4m3-7v10m3-12v14m3-10v6m3-4v2"/></svg> Listen to question</button>
+                </div>
+              </article>
+
+              <section class="answer-card" id="practice-answer-card">
+                <div class="answer-header">
+                  <div class="answer-title"><div class="answer-title-icon"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3a5 5 0 0 0-5 5v3a5 5 0 0 0 10 0V8a5 5 0 0 0-5-5Z"/><path d="M3 10v1a8 8 0 0 0 16 0v-1M11 19v-3m-3 3h6"/></svg></div><div><h3>Your answer</h3><span>Speak naturally or type it out</span></div></div>
+                  <span class="recording-status" id="recording-status"><span></span> READY WHEN YOU ARE</span>
+                </div>
+                <div class="recording-panel">
+                  <button class="record-button" id="record-button" aria-label="Start recording">
+                    <svg class="mic-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11v1a6.5 6.5 0 0 0 13 0v-1M12 18.5V22m-3.5 0h7"/></svg>
+                  </button>
+                  <div class="recording-copy"><strong id="recording-title">Record your answer</strong><span id="recording-description">Tap the mic and speak when you're ready</span></div>
+                  <div class="waveform" id="waveform" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <span class="record-timer" id="record-timer">00:00</span>
+                </div>
+                <label class="sr-only" for="answer-input">Your interview answer</label>
+                <textarea id="answer-input" placeholder="Your transcript will appear here. You can also type your answer directly…" rows="5"></textarea>
+                <div class="answer-footer">
+                  <span id="word-count">0 words <span>·</span> about 0 min</span>
+                  <button class="text-clear" id="clear-answer">Clear answer</button>
+                  <button class="local-check-button" id="analyze-button">Quick local check</button>
+                  <button class="analyze-button" id="ai-analyze-button" disabled>Get AI feedback <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></button>
+                </div>
+                <p class="transcription-note" id="transcription-note">AI feedback runs on your local Ollama model. Browser speech-recognition services may process audio according to their settings.</p>
+                <p class="model-status" id="model-status" aria-live="polite">
+                  <span class="model-status-dot" aria-hidden="true"></span>
+                  <span id="model-status-text">Checking local model…</span>
+                  <button class="model-status-action" id="retry-model" type="button" hidden>Check again</button>
+                  <a class="model-status-action" id="open-local-app" href="http://127.0.0.1:3000/" hidden>Open local app →</a>
+                </p>
+              </section>
+
+              <section class="analysis-card hidden" id="analysis-card" aria-live="polite">
+                <div class="analysis-heading">
+                  <div><span class="eyebrow"><span class="eyebrow-line"></span> YOUR ANSWER BREAKDOWN</span><h2>A solid start. Here's your signal.</h2></div>
+                  <span class="local-badge" id="analysis-source">LOCAL CHECK</span>
+                </div>
+                <div class="score-grid">
+                  <div class="score-tile"><span class="score-label">ANSWER STRENGTH</span><div class="score-number"><strong id="score-overall">0</strong><span>/100</span></div><div class="score-track"><i id="score-overall-bar"></i></div></div>
+                  <div class="score-tile"><span class="score-label">ANSWER RELEVANCE</span><div class="score-number"><strong id="score-relevance">—</strong><span>/100</span></div><div class="score-track"><i id="score-relevance-bar"></i></div></div>
+                  <div class="score-tile"><span class="score-label">TECHNICAL ACCURACY</span><div class="score-number"><strong id="score-accuracy">—</strong><span>/100</span></div><div class="score-track"><i id="score-accuracy-bar"></i></div></div>
+                  <div class="score-tile"><span class="score-label">CONCEPT COVERAGE</span><div class="score-number"><strong id="score-coverage">0</strong><span>/100</span></div><div class="score-track"><i id="score-coverage-bar"></i></div></div>
+                  <div class="score-tile"><span class="score-label">DELIVERY CLARITY</span><div class="score-number"><strong id="score-clarity">0</strong><span>/100</span></div><div class="score-track"><i id="score-clarity-bar"></i></div></div>
+                </div>
+                <div class="analysis-category-layout">
+                  <div class="analysis-category-grid" id="analysis-category-grid" role="group" aria-label="Analysis category"></div>
+                  <article class="analysis-category-detail" id="analysis-category-detail" aria-live="polite"></article>
+                </div>
+                <div class="analysis-details">
+                  <div class="detail-block"><h3><span class="detail-icon green">✓</span> Concepts you covered</h3><div id="covered-concepts" class="concept-list"></div></div>
+                  <div class="detail-block"><h3><span class="detail-icon amber">＋</span> Worth adding next time</h3><div id="missing-concepts" class="concept-list"></div></div>
+                </div>
+                <div class="delivery-insight" id="delivery-insight"></div>
+                <div class="analysis-disclaimer" id="analysis-disclaimer">A practice signal, not a hiring verdict. This quick check uses local keyword and structure heuristics; it does not assess factual correctness.</div>
+              </section>
+            </div>
+
+            <aside class="insights-column">
+              <div class="practice-stage-heading">
+                <span class="practice-stage-number">3</span>
+                <div><h2>Review your progress</h2><p>Use your recent practice to choose what to work on next.</p></div>
+              </div>
+              <section class="readiness-card">
+                <div class="readiness-header"><div><span class="card-overline">YOUR MOMENTUM</span><h3>Interview readiness</h3></div><span class="readiness-icon">↗</span></div>
+                <div class="readiness-score-row"><div class="readiness-score"><strong id="readiness-score">—</strong><span id="readiness-suffix">Start</span></div><div class="readiness-ring" id="readiness-ring"><svg viewBox="0 0 90 90" aria-hidden="true"><circle class="ring-track" cx="45" cy="45" r="37"/><circle class="ring-fill" id="readiness-ring-fill" cx="45" cy="45" r="37"/></svg><span>✳</span></div></div>
+                <p id="readiness-copy">Your first practice session is one small step away.</p>
+                <div class="readiness-divider"></div>
+                <div class="readiness-stats"><div><span id="stat-sessions">0</span><small>Sessions</small></div><div><span id="stat-words">0</span><small>Words spoken</small></div><div><span id="stat-average">—</span><small>Avg. score</small></div></div>
+              </section>
+
+              <section class="focus-card">
+                <div class="focus-top"><span class="focus-icon">✳</span><span class="focus-label">TODAY'S FOCUS</span></div>
+                <h3 id="focus-title">Make your impact measurable</h3>
+                <p id="focus-description">Strong answers pair what you did with the outcome it created.</p>
+                <div class="focus-progress"><span id="focus-progress-bar"></span></div>
+                <div class="focus-meta"><span id="focus-complete">0 of 3 reps</span><button id="open-exercises">View exercises <span>→</span></button></div>
+              </section>
+
+              <section class="recent-card">
+                <div class="recent-header"><h3>Recent practice</h3><button data-view-link="progress">See all <span>→</span></button></div>
+                <div id="recent-list" class="recent-list"><div class="empty-state"><span class="empty-mark">✳</span><p>Your sessions will show up here.</p><span>Start with one question above.</span></div></div>
+              </section>
+
+              <div class="privacy-card"><span class="lock-icon"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="3.5" y="7.5" width="11" height="8" rx="2"/><path d="M6 7.5V5a3 3 0 0 1 6 0v2.5m-3 3v2"/></svg></span><p><strong>Your practice stays yours.</strong><span>Answers and scores stay on this device.</span></p><span class="privacy-check">✓</span></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view-panel secondary-view" id="progress-view">
+          <div class="page-heading">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR GROWTH, IN FOCUS</div><h1>Progress you can <span>feel.</span></h1><p class="page-subtitle">Every practice makes the next one a little stronger.</p></div>
+            <button class="secondary-cta" data-go-practice>Start a new session <span>→</span></button>
+          </div>
+          <div class="progress-category-tabs" id="progress-category-tabs" role="tablist" aria-label="Performance categories">
+            <button type="button" class="progress-category-tab selected" data-progress-category="overall" role="tab" aria-selected="true">Overall performance</button>
+            <button type="button" class="progress-category-tab" data-progress-category="technical" role="tab" aria-selected="false">Technical skills</button>
+            <button type="button" class="progress-category-tab" data-progress-category="communication" role="tab" aria-selected="false">Communication</button>
+            <button type="button" class="progress-category-tab" data-progress-category="problem_solving" role="tab" aria-selected="false">Problem-solving</button>
+            <button type="button" class="progress-category-tab" data-progress-category="history" role="tab" aria-selected="false">Interview history</button>
+            <button type="button" class="progress-category-tab" data-progress-category="improvement" role="tab" aria-selected="false">Improvement areas</button>
+          </div>
+          <div id="progress-category-detail" class="progress-category-detail hidden" role="tabpanel" aria-live="polite"></div>
+          <div class="progress-overview" data-progress-panel="overall" role="tabpanel">
+            <article class="progress-stat-card featured"><span class="stat-card-label">READINESS SCORE</span><strong id="progress-readiness">—</strong><span class="stat-card-note">Based on your latest practice</span><div class="stat-sparkline"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+            <article class="progress-stat-card"><span class="stat-card-label">TOTAL SESSIONS</span><strong id="progress-sessions">0</strong><span class="stat-card-note">One rep at a time</span><span class="stat-card-symbol">◎</span></article>
+            <article class="progress-stat-card"><span class="stat-card-label">AVERAGE STRENGTH</span><strong id="progress-average">—</strong><span class="stat-card-note">Across all your answers</span><span class="stat-card-symbol">↗</span></article>
+            <article class="progress-stat-card"><span class="stat-card-label">WORDS PRACTICED</span><strong id="progress-words">0</strong><span class="stat-card-note">Your voice, getting clearer</span><span class="stat-card-symbol">≋</span></article>
+          </div>
+          <div class="history-card" data-progress-panel="history" role="tabpanel"><div class="section-heading"><div><h2>Your practice history</h2><p>A closer look at how your answers are developing.</p></div><span class="history-count" id="history-count">0 sessions</span></div><div id="history-list" class="history-list"><div class="history-empty"><span>✳</span><h3>Your story starts with a practice session.</h3><p>Finish your first answer and it will appear here.</p><button class="primary-cta" data-go-practice>Go to practice room →</button></div></div></div>
+          <div class="history-card company-mock-history" data-progress-panel="history" role="tabpanel"><div class="section-heading"><div><h2>Company mock interviews</h2><p>Completed company-specific sessions saved to your InterviewTwin account.</p></div><button class="outline-button" type="button" data-open-hub>Open Company Hub</button></div><div id="company-mock-history"><div class="history-empty"><p>Sign in to see your company mock interview history.</p></div></div></div>
+        </section>
+
+        <section class="view-panel secondary-view" id="exercises-view">
+          <div class="page-heading">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span> SMALL REPS, REAL PROGRESS</div><h1>Your personal <span>practice plan.</span></h1><p class="page-subtitle">Quick, focused drills based on the skills interviewers look for.</p></div>
+            <div class="plan-chip"><span>✳</span> 3 focused reps</div>
+          </div>
+          <div class="exercise-intro"><div class="exercise-intro-art"><span class="art-sun">✳</span><span class="art-orbit orbit-one"></span><span class="art-orbit orbit-two"></span><span class="art-dot"></span></div><div><span class="card-overline">YOUR CURRENT FOCUS</span><h2 id="exercise-focus-title">Make your impact measurable</h2><p id="exercise-focus-copy">Build the habit of pairing an action with a clear, specific outcome. These quick drills help you turn good answers into memorable ones.</p></div></div>
+          <div class="exercise-list" id="exercise-list"></div>
+          <div class="exercise-tip"><span>✦</span><p><strong>Little and often works.</strong> Try one exercise before your next practice answer, then notice what changes.</p></div>
+        </section>
+
+        <section class="view-panel secondary-view" id="hub-view">
+          <div class="page-heading hub-page-heading">
+            <div class="hub-heading-copy">
+              <div class="eyebrow"><span class="eyebrow-line"></span> COMPANY-SPECIFIC PRACTICE</div>
+              <h1>Company Interview <span>Hub.</span></h1>
+              <p class="page-subtitle">Explore attributed questions, candidate experiences, and practice prompts—without mixing up what is known and what is generated.</p>
+            </div>
+            <div class="hub-hero-art" aria-hidden="true">
+              <span class="hero-orbit hero-orbit-one"></span>
+              <span class="hero-orbit hero-orbit-two"></span>
+              <span class="hero-spark hero-spark-one"></span>
+              <span class="hero-spark hero-spark-two"></span>
+              <div class="hero-core">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <path d="M24 5.5 40 14v20L24 42.5 8 34V14L24 5.5Z" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M16 21.5c2-2.2 4.1-3.3 6.4-3.3 2.5 0 4 1.6 6 1.6 1.2 0 2.4-.5 3.6-1.6M16.5 27c1.7-1.5 3.4-2.2 5.2-2.2 2 0 3.2 1 4.9 1 1.3 0 2.5-.4 3.7-1.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="hero-floating-card hero-card-one"><i>01</i><span>Explore</span></div>
+              <div class="hero-floating-card hero-card-two"><i>✳</i><span>Practice</span></div>
+            </div>
+            <button class="secondary-cta" id="open-admin-panel" type="button" hidden>Admin tools <span>→</span></button>
+          </div>
+
+          <section class="hub-company-section">
+            <div class="hub-company-toolbar">
+              <label class="hub-search-label" for="company-search">Find a company</label>
+              <input id="company-search" type="search" placeholder="Search companies…" autocomplete="off" />
+              <label class="hub-select-label" for="hub-company-select">Selected company</label>
+              <select id="hub-company-select" aria-label="Select company"></select>
+            </div>
+            <div class="company-grid" id="company-grid" aria-live="polite"></div>
+          </section>
+
+          <section class="hub-workspace">
+            <div class="selected-company-banner">
+              <div class="company-mark large" id="selected-company-mark">—</div>
+              <div class="selected-company-copy">
+                <span class="card-overline">COMPANY WORKSPACE</span>
+                <h2 id="selected-company-name">Choose a company to get started</h2>
+                <p id="selected-company-description">Browse company-reported data or start an original AI practice session.</p>
+              </div>
+              <a class="company-website-link" id="selected-company-website" href="#" target="_blank" rel="noopener noreferrer" hidden>Company website ↗</a>
+            </div>
+            <div class="hub-controls">
+              <label><span>JOB ROLE</span><select id="hub-role-select"></select></label>
+              <label><span>EXPERIENCE LEVEL</span><select id="hub-level-select"><option>Fresher</option><option>Experienced</option></select></label>
+            </div>
+            <nav class="hub-tabs" aria-label="Company hub sections" role="tablist">
+              <button type="button" class="hub-tab active" data-hub-tab="questions" role="tab" aria-selected="true">Question bank</button>
+              <button type="button" class="hub-tab" data-hub-tab="experiences" role="tab" aria-selected="false">Experiences</button>
+              <button type="button" class="hub-tab" data-hub-tab="trends" role="tab" aria-selected="false">Company trends</button>
+              <button type="button" class="hub-tab" data-hub-tab="mock" role="tab" aria-selected="false">AI mock interview</button>
+              <button type="button" class="hub-tab" data-hub-tab="contribute" role="tab" aria-selected="false">Contribute</button>
+            </nav>
+
+            <section class="hub-tab-panel active" id="hub-questions-panel" role="tabpanel">
+              <div class="hub-section-heading">
+                <div><h2>Question bank</h2><p>Reported questions and AI-generated practice stay clearly labeled.</p></div>
+                <button class="primary-cta" id="start-company-mock" type="button">Start a mock interview →</button>
+              </div>
+              <div class="question-filters">
+                <label class="question-search"><span class="sr-only">Search questions</span><input id="question-search" type="search" placeholder="Search questions…" /></label>
+                <label><span class="sr-only">Filter by category</span><select id="question-category-filter"><option value="">All categories</option></select></label>
+                <label><span class="sr-only">Filter by difficulty</span><select id="question-difficulty-filter"><option value="">All difficulties</option><option>Easy</option><option>Medium</option><option>Hard</option></select></label>
+                <label><span class="sr-only">Filter by reported year</span><input id="question-year-filter" inputmode="numeric" placeholder="Year" aria-label="Reported year" /></label>
+                <label><span class="sr-only">Filter by interview round</span><input id="question-round-filter" placeholder="Interview round" aria-label="Interview round" /></label>
+                <label><span class="sr-only">Question source</span><select id="question-source-filter"><option value="reported">Reported / admin-added</option><option value="ai_generated">AI-generated practice</option><option value="">All sources</option></select></label>
+              </div>
+              <div class="hub-data-note" id="question-data-note"></div>
+              <div class="question-grid" id="question-grid" aria-live="polite"></div>
+            </section>
+
+            <section class="hub-tab-panel" id="hub-experiences-panel" role="tabpanel">
+              <div class="hub-section-heading"><div><h2>Candidate experiences</h2><p>Only approved submissions are public. Contact information is blocked and reviewed before publication.</p></div><button class="outline-button" type="button" data-open-contribution="experience">Share an experience</button></div>
+              <div class="experience-list" id="experience-list" aria-live="polite"></div>
+            </section>
+
+            <section class="hub-tab-panel" id="hub-trends-panel" role="tabpanel">
+              <div class="hub-section-heading"><div><h2>Company trends</h2><p>Aggregates from approved, attributed data only. These patterns do not predict future interviews.</p></div></div>
+              <div id="company-trends" aria-live="polite"></div>
+            </section>
+
+            <section class="hub-tab-panel" id="hub-mock-panel" role="tabpanel">
+              <div class="hub-section-heading"><div><h2>AI company-specific mock</h2><p>Three rounds, one question at a time, with difficulty adapted to your answers.</p></div><button class="primary-cta" id="mock-start-panel" type="button">Start mock interview →</button></div>
+              <div class="mock-intro" id="mock-intro"><span class="mock-intro-mark">✳</span><p>When no reported question fits this round, the local AI creates an original practice prompt. It is never presented as a question asked by this company.</p></div>
+              <div class="mock-session hidden" id="mock-session">
+                <div class="mock-round-line"><span id="mock-round-label">Technical Interview</span><span id="mock-question-meta">Question 1 · Medium</span></div>
+                <span class="source-badge" id="mock-source-label">AI-Generated Practice Question</span>
+                <h3 id="mock-question"></h3>
+                <div class="mock-hints" id="mock-question-description"></div>
+                <label class="sr-only" for="mock-answer">Your mock interview answer</label>
+                <textarea id="mock-answer" rows="6" placeholder="Type your answer, or use the microphone to dictate it…"></textarea>
+                <div class="mock-answer-actions"><button class="outline-button" id="mock-record-button" type="button" aria-pressed="false">Record / transcribe</button><span id="mock-record-status" aria-live="polite">Audio is transcribed in your browser; the transcript is evaluated locally.</span><button class="primary-cta" id="submit-mock-answer" type="button">Submit answer →</button></div>
+                <div class="mock-feedback hidden" id="mock-feedback"></div>
+                <div class="mock-complete hidden" id="mock-complete"></div>
+              </div>
+            </section>
+
+            <section class="hub-tab-panel" id="hub-contribute-panel" role="tabpanel">
+              <div class="hub-section-heading"><div><h2>Community contributions</h2><p>Submissions remain private until a moderator approves them. Do not include names, email addresses, phone numbers, or contact links.</p></div></div>
+              <div class="contribution-actions"><button class="outline-button" type="button" data-open-contribution="question">Submit a question</button><button class="outline-button" type="button" data-open-contribution="experience">Share an experience</button></div>
+              <p class="contribution-footnote">Source attribution and reported dates are retained. Historical questions are never inferred from AI-generated prompts.</p>
+            </section>
+          </section>
+
+          <section class="hub-admin hidden" id="hub-admin-panel">
+            <div class="hub-section-heading"><div><span class="card-overline">RESTRICTED WORKSPACE</span><h2>Administrator dashboard</h2><p>Only the configured administrator account can access moderation and catalog tools.</p></div><button class="text-button" id="close-admin-panel" type="button">Close</button></div>
+            <div class="admin-activity" id="admin-activity"></div>
+            <div class="admin-grid">
+              <form class="admin-form" id="admin-company-form">
+                <h3 id="admin-company-form-title">Add a company</h3>
+                <input type="hidden" name="companyId" />
+                <label>Name<input name="name" required maxlength="100" /></label>
+                <label>Mark / initials<input name="logo" maxlength="12" /></label>
+                <label>Website<input name="website" type="url" /></label>
+                <label>Description<textarea name="description" rows="2" maxlength="500"></textarea></label>
+                <label>Status<select name="active"><option value="true">Active</option><option value="false">Inactive</option></select></label>
+                <button class="primary-cta" type="submit">Add company</button>
+              </form>
+              <form class="admin-form" id="admin-role-form">
+                <h3>Add a job role</h3>
+                <label>Company<select name="companyId" class="admin-company-select" required></select></label>
+                <label>Role name<input name="roleName" required maxlength="100" /></label>
+                <label>Experience level<select name="experienceLevel"><option>Fresher</option><option>Experienced</option></select></label>
+                <button class="primary-cta" type="submit">Add role</button>
+              </form>
+              <form class="admin-form admin-question-form" id="admin-question-form">
+                <h3 id="admin-question-form-title">Add a question</h3>
+                <input type="hidden" name="questionId" />
+                <label>Company<select name="companyId" class="admin-company-select" required></select></label>
+                <label>Role<select name="roleId" required></select></label>
+                <label>Experience level<select name="experienceLevel"><option>Fresher</option><option>Experienced</option></select></label>
+                <label>Question<input name="question" required minlength="12" maxlength="1000" /></label>
+                <label>Description<textarea name="description" rows="2" maxlength="5000"></textarea></label>
+                <div class="admin-form-row"><label>Category<select name="category" class="hub-category-select" required></select></label><label>Difficulty<select name="difficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select></label></div>
+                <div class="admin-form-row"><label>Interview round<input name="interviewRound" maxlength="100" /></label><label>Question type<input name="questionType" value="Conceptual" maxlength="80" /></label></div>
+                <label>Expected concepts (comma separated)<input name="expectedConcepts" required /></label>
+                <label>Hints<textarea name="hints" rows="2"></textarea></label>
+                <label>Example explanation<textarea name="explanation" rows="2"></textarea></label>
+                <div class="admin-form-row"><label>Source type<select name="sourceType"><option value="admin_added">Admin-added</option><option value="verified_historical">Verified historical</option><option value="candidate_reported">Candidate-reported</option><option value="ai_generated">AI-generated practice</option></select></label><label>Reported year<input name="reportedYear" inputmode="numeric" /></label></div>
+                <label>Source attribution<input name="sourceDetails" required maxlength="1000" /></label>
+                <label>Source URL<input name="sourceUrl" type="url" maxlength="1000" /></label>
+                <div class="admin-form-actions"><button class="primary-cta" type="submit" id="admin-question-save">Add question</button><button class="text-button hidden" type="button" id="cancel-question-edit">Cancel edit</button></div>
+              </form>
+            </div>
+            <div class="admin-lists">
+              <section><h3>Pending question submissions</h3><div id="admin-pending-questions"></div></section>
+              <section><h3>Pending candidate experiences</h3><div id="admin-pending-experiences"></div></section>
+              <section><h3>Open question reports</h3><div id="admin-open-reports"></div></section>
+              <section><h3>Question catalog</h3><div id="admin-question-list"></div></section>
+              <section><h3>Company catalog</h3><div id="admin-company-list"></div></section>
+              <section><h3>Job roles</h3><div id="admin-role-list"></div></section>
+            </div>
+          </section>
+        </section>
+
+        <dialog class="app-dialog account-dialog" id="account-dialog">
+          <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close">×</button></form>
+          <div class="account-dialog-layout">
+            <section class="account-feature-panel" aria-label="InterviewTwin features">
+              <span class="account-brand-kicker">INTERVIEWTWIN</span>
+              <h2>Make every practice count.</h2>
+              <p>Build interview confidence with focused tools designed around your goals.</p>
+              <div class="auth-illustration" aria-hidden="true">
+                <span class="auth-orbit auth-orbit-one"></span>
+                <span class="auth-orbit auth-orbit-two"></span>
+                <div class="auth-illustration-core">
+                  <svg viewBox="0 0 48 48" fill="none">
+                    <path d="M24 5.5 40 14v20L24 42.5 8 34V14L24 5.5Z" stroke="currentColor" stroke-width="1.6"/>
+                    <path d="M16 21.5c2-2.2 4.1-3.3 6.4-3.3 2.5 0 4 1.6 6 1.6 1.2 0 2.4-.5 3.6-1.6M16.5 27c1.7-1.5 3.4-2.2 5.2-2.2 2 0 3.2 1 4.9 1 1.3 0 2.5-.4 3.7-1.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="auth-float-card auth-float-question"><i>Q</i><span>Role-ready practice</span></div>
+                <div class="auth-float-card auth-float-feedback"><i>✳</i><span>Clear feedback</span></div>
+              </div>
+              <ul class="account-feature-list">
+                <li><span>✓</span><div><strong>Practice with purpose</strong><small>Questions shaped around your role</small></div></li>
+                <li><span>✓</span><div><strong>Find your next step</strong><small>Feedback on relevance and key concepts</small></div></li>
+                <li><span>✓</span><div><strong>Track your progress</strong><small>See your practice build over time</small></div></li>
+              </ul>
+              <span class="account-privacy-note"><i></i>Your account and practice stay yours.</span>
+            </section>
+            <section class="account-form-panel">
+              <span class="card-overline">YOUR NEXT REP STARTS HERE</span>
+              <h2 id="account-dialog-title">Sign in to InterviewTwin</h2>
+              <p>Save questions, submit experiences, and keep company mock interviews in your account.</p>
+              <form id="account-form">
+                <label>Email<input name="email" type="email" autocomplete="username" required maxlength="254" /></label>
+                <label>Password<input name="password" type="password" autocomplete="current-password" required minlength="12" maxlength="128" /></label>
+                <p class="dialog-error" id="account-error" role="alert"></p>
+                <button class="primary-cta" id="account-submit" type="submit">Sign in</button>
+              </form>
+              <button class="text-button dialog-switch" id="account-mode-switch" type="button">Create an account</button>
+            </section>
+          </div>
+        </dialog>
+
+        <dialog class="app-dialog question-dialog" id="question-dialog">
+          <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close">×</button></form>
+          <div id="question-details"></div>
+        </dialog>
+
+        <dialog class="app-dialog contribution-dialog" id="contribution-dialog">
+          <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close">×</button></form>
+          <h2 id="contribution-title">Share an experience</h2>
+          <p class="contribution-privacy">Your submission stays private until approved. Personal contact information is not allowed.</p>
+          <form id="experience-form" class="contribution-form hidden">
+            <div class="admin-form-row"><label>Company<select name="companyId" class="hub-company-select" required></select></label><label>Role<select name="roleId" required></select></label></div>
+            <label>Experience level<select name="experienceLevel"><option>Fresher</option><option>Experienced</option></select></label>
+            <label>Interview date (YYYY, YYYY-MM, or YYYY-MM-DD)<input name="interviewDate" maxlength="20" /></label>
+            <label>What happened? (minimum 40 characters)<textarea name="description" rows="4" required minlength="40" maxlength="8000"></textarea></label>
+            <label>Questions asked (one per line, optional)<textarea name="questionsAsked" rows="3"></textarea></label>
+            <div class="admin-form-row"><label>Number of rounds<input name="interviewRounds" type="number" min="1" max="20" value="1" required /></label><label>Difficulty<select name="difficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select></label></div>
+            <label>Tips for candidates<textarea name="tips" rows="2" maxlength="3000"></textarea></label>
+            <label>Selection experience (optional)<textarea name="selectionExperience" rows="2" maxlength="1000"></textarea></label>
+            <p class="dialog-error" id="experience-error" role="alert"></p>
+            <button class="primary-cta" type="submit">Submit for moderation</button>
+          </form>
+          <form id="question-submission-form" class="contribution-form hidden">
+            <div class="admin-form-row"><label>Company<select name="companyId" class="hub-company-select" required></select></label><label>Role<select name="roleId" required></select></label></div>
+            <label>Experience level<select name="experienceLevel"><option>Fresher</option><option>Experienced</option></select></label>
+            <label>Question<textarea name="question" rows="2" minlength="12" maxlength="1000" required></textarea></label>
+            <label>Description<textarea name="description" rows="2" maxlength="5000"></textarea></label>
+            <div class="admin-form-row"><label>Category<select name="category" class="hub-category-select" required></select></label><label>Difficulty<select name="difficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select></label></div>
+            <label>Interview round<input name="interviewRound" maxlength="100" /></label>
+            <label>Expected concepts (comma separated)<input name="expectedConcepts" required /></label>
+            <label>Reported year (optional)<input name="reportedYear" inputmode="numeric" placeholder="e.g. 2024" /></label>
+            <label>Source attribution/details<input name="sourceDetails" maxlength="1000" /></label>
+            <label>Source URL (optional)<input name="sourceUrl" type="url" maxlength="1000" /></label>
+            <p class="dialog-error" id="question-submission-error" role="alert"></p>
+            <button class="primary-cta" type="submit">Submit for moderation</button>
+          </form>
+        </dialog>
+        <footer class="app-footer"><span>Made for the next version of you.</span><span>InterviewTwin <i>✳</i></span></footer>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
